@@ -45,15 +45,8 @@ function showBlueScreen(){
             <p><span class="bsod-num">0</span>% complete</p>
             <p class="bsod-small">For the full experience, visit this portfolio on a computer or desktop.</p>
             <p class="bsod-small">Stop code: SCREEN_TOO_SMALL<br></p>
-            <button class="bsod-skip" type="button">Continue anyway</button>
         </div>`;
     document.body.prepend(el); 
-
-    /* IF THE USERS WANT TO CONTINUE ANYWAYS */ 
-    el.querySelector('.bsod-skip').addEventListener('click', function() {
-        style.remove();
-        el.remove();
-    });
 
     const mq = window.matchMedia(`(max-width: ${MAX_WIDTH}px)`);
     const num = el.querySelector('.bsod-num');
@@ -219,30 +212,3 @@ document.addEventListener("DOMContentLoaded", () => {
     section.classList.add("js-ready");
     render();
 })();
-
-
-// LOADING PAGE
-document.addEventListener("DOMContentLoaded", () => {
-    const overlay = document.getElementById("gif-transition"); 
-    const gifImg = document.getElementById("transition-img"); 
-    const gifSrc = gifImg.getAttribute("src"); 
-
-    const gifDuration = 4000; 
-
-    document.querySelectorAll(".transition-link").forEach(link => {
-        link.addEventListener("click", (e) => {
-            e.preventDefault(); 
-            const targetUrl = link.href; 
-
-            gifImg.src = '';
-            gifImg.src = `${gifSrc}?t=${new Date().getTime()}`;
-
-            overlay.classList.add("active"); 
-
-            // transition to target page
-            setTimeout(() => {
-                window.location.href = targetUrl; 
-            }, gifDuration); 
-        });
-    });
-});

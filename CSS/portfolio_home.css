@@ -640,6 +640,7 @@ header h2 {
     position: relative; 
     border-right:8px solid var(--ink);
     border-left:8px solid var(--ink);
+    border-bottom: none;
 }
  
 .contact-image-container {
@@ -718,7 +719,7 @@ footer {
     background: #989999;
     color: #fff;
     text-align: center;
-    border: 5px solid var(--ink);
+    border: 8px solid var(--ink);
 }
  
 footer p {

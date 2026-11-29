@@ -1,4 +1,4 @@
-/* carousel.js  |  coverflow-style projects carousel (arrows, pixel hearts, swipe, keyboard) */
+// CAROUSEL
 (function () {
     var section = document.getElementById("Carousel-slider");
     var stage = document.querySelector(".Carousel-slider");
@@ -91,6 +91,8 @@
     render();
 })();
  
+
+
 // SCROLL REVEAL ANIMATION
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -177,29 +179,52 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", () => {
     const overlay = document.getElementById("gif-transition"); 
     const gifImg = document.getElementById("transition-img"); 
-    const gifSrc = gifImg.getAttribute("src"); 
+    if (!overlay || !gifImg) return; 
 
+    const gifSrc = gifImg.getAttribute("src")
     const gifDuration = 4000; 
+    let navTimer = null;
+    
+    function hideOverlay() {
+        clearTimeout(navTimer);
+        navTimer = null;
+        overlay.classList.remove("active");
+        gifImg.src = "";            // stop the gif from looping 
+    }
 
     document.querySelectorAll(".transition-link").forEach(link => {
         link.addEventListener("click", (e) => {
-            // Carousel cards: only the centre (active) card starts the transition.
-            // Side cards just move to the centre (handled in the carousel code above).
+
             if (link.classList.contains("slider-item") && !link.classList.contains("is-active")) return;
             if (e.defaultPrevented) return;
 
             e.preventDefault(); 
-            const targetUrl = link.href; 
+            if (navTimer) return;
 
-            gifImg.src = '';
+            const targetUrl = link.href;      
             gifImg.src = `${gifSrc}?t=${new Date().getTime()}`;
-
             overlay.classList.add("active"); 
 
             // transition to target page
-            setTimeout(() => {
+            navTimer = setTimeout(() => {
                 window.location.href = targetUrl; 
             }, gifDuration); 
         });
     });
 });
+
+
+if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual"; // gets rid of last position the users were in
+}
+
+function scrollToTop() {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+}
+
+scrollToTop();                                  
+window.addEventListener("pageshow", scrollToTop);
+
+if (location.hash) {
+    history.replaceState(null, "", location.pathname + location.search);
+}
