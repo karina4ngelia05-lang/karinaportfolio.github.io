@@ -1,0 +1,727 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Pixelify+Sans:wght@500;600&display=swap");
+ 
+:root {
+    --font-heading: "Pixelify Sans", "Courier New", monospace;
+    --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+ 
+    --ink: #111;
+    --paper: #e4e4e4;
+    --paper-dark: #c9c9c9;
+ 
+    --nav-h: 56px;
+    --gutter: max(24px, calc((100% - 1100px) / 2));
+ 
+    /* >>> Swap these paths for your pre-made backgrounds <<< */
+    --bg-header:   url("../IMAGES/BACKGROUNDS/download.gif");
+    --bg-about:    url("../IMAGES/BACKGROUNDS/ABOUT-ME.png");
+    --bg-projects: url("../IMAGES/BACKGROUNDS/PROJECTS.png");
+    --bg-carousel: url("../IMAGES/BACKGROUNDS/CAROUSEL.png");
+    --bg-contact:  url("../IMAGES/BACKGROUNDS/CONTACT.png");
+ 
+    /* Each section is as wide as the page and as tall as its background image,
+       so the image is never cropped. Set each value to  image width / image height
+       (e.g. a 1440 x 742 image = 1.94). The numbers below come from your reference. */
+    --ratio-header:   1.94;
+    --ratio-about:    1.58;
+    --ratio-projects: 1.78;
+    --ratio-carousel: 1.78;                 /* width / height of CAROUSEL.png */
+    --ratio-contact:  2.09;
+    --ratio-footer:   1.53;
+}
+ 
+/* ---------- Reset / base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+ 
+html { scroll-behavior: smooth; }
+
+/* reveal on scroll */
+.reveal {
+    opacity: 0;
+    translate: 0 30px;
+    transition: opacity 0.6s ease, translate 0.6s ease;
+    animation: none !important;                        /* the global * animation would make the cards jump on load */
+}
+
+.reveal.is-visible { opacity: 1; translate: 0 0; }
+
+.slider-item[data-pos="3"],
+.slider-item[data-pos="-3"],
+.slider-item[data-pos="3"].reveal.is-visible,
+.slider-item[data-pos="-3"].reveal.is-visible {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* TYPEWRITER */
+.tw-word {
+    display:inline-block
+}
+
+.tw-char {
+    position: relative; visibility: hidden; 
+}
+
+.tw-char.is-typed {
+    visibility: visible;
+}
+
+/* blinking cursor*/
+.tw-char.is-current::after{
+    content: "";
+    position: absolute;
+    right: -0.1em;
+    top:0.1em; 
+    height: 0.85em;
+    border-right: 0.08em solid currentColor;
+    animation: blinkCursor 0.6s steps(1) infinite;
+}
+
+@keyframes blinkCursor {50% {opacity:0;}}
+
+
+#gif-transition{
+    position: fixed;
+     top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000; /* Optional fallback background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease
+}
+
+#gif-transition.active {
+    opacity: 1; 
+    pointer-events: all; 
+}
+
+#gif-transition img{
+    width: 100%;
+    height: 100%; 
+    object-fit: cover;
+}
+ 
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+}
+ 
+img { 
+    display: block; 
+    max-width: 100%; 
+    height: auto; 
+}
+ 
+ 
+h1, h2 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.05;
+    margin: 0;
+}
+ 
+a { color: inherit; }
+ 
+main > section {
+    scroll-margin-top: var(--nav-h);
+    padding: 48px var(--gutter);
+}
+ 
+/* HEADER AND NAV*/
+header {
+    position: relative;
+    aspect-ratio: var(--ratio-header);
+    padding: var(--nav-h) var(--gutter) 0;
+    background: var(--bg-header) center / 100% 100% no-repeat, var(--paper);
+    overflow: hidden;                       /* lets the pop-up cat be cropped by the edge */
+ 
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 1fr 1fr;
+    column-gap: 40px;
+    align-items: center;
+    border: 5px solid var(--ink);
+    border-right:8px solid var(--ink);
+    border-left:8px solid var(--ink);
+}
+ 
+/*  Nav bar  */
+nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-h);
+    z-index: 20;
+    background: var(--paper-dark);
+    border-top: 1px solid var(--ink);
+    border-bottom: 5px solid var(--ink);
+}
+ 
+nav::before {
+    content: "｡･:*:･ﾟ☆ Karina's Portfolio ☆ﾟ･:*:･｡";
+    position: absolute;
+    left: var(--gutter);
+    top: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+ 
+nav ul {
+    height: 100%;
+    margin: 0;
+    padding: 0 var(--gutter);
+    list-style: none;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 40px;
+}
+ 
+nav li { list-style: none; }
+ 
+nav a {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+}
+ 
+nav a:hover,
+nav a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+ 
+/*  Dropdown */
+.dropdown {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+ 
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 300px;
+    flex-direction: column;
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+ 
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content { display: flex; }
+ 
+.dropdown-content a {
+    padding: 12px 18px;
+    font-size: 18px;
+    border-bottom: 1px solid var(--paper-dark);
+    white-space: nowrap;
+}
+ 
+.dropdown-content a:last-child { border-bottom: 0; }
+.dropdown-content a:hover { background: var(--ink); color: #fff; text-decoration: none; }
+ 
+/* Profile picture (left) */
+.profile-image-container {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 300px;
+    aspect-ratio: 1;
+    align-self: center;
+}
+ 
+.profile-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    animation: swipeReveal 1s ease-out forwards;
+}
+ 
+@keyframes swipeReveal {
+    0% { clip-path: inset(0 100% 0 0); }
+    100% { clip-path: inset(0 0 0 0); }
+}
+ 
+header h1 {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    max-width: 600px;                      
+    font-size: 80px;
+}
+ 
+header h2 {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    margin-top: 10px;
+    font-size: 40px;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 1px;
+    color: #555;
+    animation: typewriter 2s steps(40) 2s 1 normal both, blinkTextCursor 500ms steps(40) infinite normal;
+    overflow: hidden;  
+}
+ 
+@keyframes typewriter {
+    from { width: 0; }
+    to { width: 100%; }
+}
+ 
+@keyframes blinkTextCursor {
+    from { border-right-color: var(--ink); }
+    to { border-right-color: transparent; }
+}
+ 
+.pop-up-cat {
+    position: absolute;
+    right: 0;
+    top: 62%;
+    width: 250px;
+    transform: translateX(45%);
+    transition: transform 0.3s ease;
+    z-index: 5;
+}
+ 
+.pop-up-cat:hover { transform: translateX(15%); }
+.pop-up-cat-image { width: 100%; }
+ 
+/* ABOUT  (text on the left, cat on the right, both centred vertically) */
+#about {
+    position: relative;
+    aspect-ratio: var(--ratio-about);
+    background: var(--bg-about) center / 100% 100% no-repeat, var(--paper);
+    image-rendering: pixelated;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 0 auto auto auto 1fr;
+    column-gap: 40px;
+    border: 5px solid var(--ink);
+    border-right:8px solid var(--ink);
+    border-left:8px solid var(--ink);
+    padding-top: 100px;
+    color: #2A3848;
+
+}
+ 
+#about h2 {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 70px;
+    margin-bottom: 24px;
+    animation:typewriter 2s steps(40) 1s 1 normal both;
+    overflow: hidden; 
+}
+
+@keyframes typewriter {
+    from { width: 0; }
+    to { width: 100%; }
+}
+ 
+#paragraph1 {
+    grid-column: 1;
+    margin:  30px 0 16px;
+    font-size: 20px;
+}
+
+#paragraph2 {
+    grid-column: 1;
+    margin-right: 250px;
+    margin-top: 10px;
+    font-size: 20px;
+}
+ 
+#about p:nth-of-type(1) { grid-row: 3; }
+#about p:nth-of-type(2) { grid-row: 4; }
+ 
+.about-me-image {
+    position: absolute;     
+    left: 45%;                
+    bottom: 3%;       
+    width: 25%;          
+    height: auto;
+    z-index: 2;               
+    pointer-events: none;
+}
+
+#about image{
+    animation: squish 0.5s ease-in-out;
+}
+
+@keyframes squish {
+      0% {
+    transform: scale(1, 1);
+  }
+  30% {
+    /* Squish down: wider X, shorter Y */
+    transform: scale(1.25, 0.75);
+  }
+  50% {
+    /* Stretch up: narrower X, taller Y */
+    transform: scale(0.85, 1.15);
+  }
+  70% {
+    /* Subtle rebound squish */
+    transform: scale(1.08, 0.92);
+  }
+  85% {
+    /* Tiny settle */
+    transform: scale(0.98, 1.02);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+ 
+ 
+/* PROJECTS  */
+#projects {
+    aspect-ratio: var(--ratio-projects);
+    background: var(--bg-projects) center / 100% 100% no-repeat, var(--paper);
+    image-rendering: pixelated;
+    display: grid;
+    grid-template-columns: 450px 1fr;
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 40px;
+    align-items: start;
+    border-left: 8px solid var(--ink);
+    border-right: 8px solid var(--ink);
+    border-top: 5px solid var(--ink);
+}
+ 
+/* Cat with laptop (left, spans the whole text block height) */
+#projects > div:first-of-type {
+    grid-column: 1;
+    grid-row: 1 / 5;
+    align-self: center;
+}
+ 
+.projects-image {
+    width: 100%;
+    max-width: 650px;
+    animation: swipeUpReveal 1s ease-out forwards;
+}
+ 
+@keyframes swipeUpReveal {
+    0% { clip-path: inset(100% 0 0 0); }
+    100% { clip-path: inset(0 0 0 0); }
+}
+ 
+/* Title (top right) */
+#projects > h2 {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    text-align: right;
+    white-space: nowrap;
+    font-size: 65px;
+    animation:typewriter 2s steps(40) 1s 1 normal both, blinkTextCursor 500ms steps(40) infinite normal;
+    overflow: hidden;                   
+}
+
+@keyframes typewriter {
+    from { width: 0%; }
+    to { width: 100%; }
+}
+
+@keyframes blinkTextCursor {
+    from { border-right-color: var(--ink); }
+    to { border-right-color: transparent; }
+}
+ 
+.programs-used {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: end;
+    max-width: 500px;
+    text-align: right;
+    margin-top: 16px;
+}
+ 
+.programs-used p {
+    margin: 0 0 14px;
+    font-family: var(--font-heading);
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+ 
+.programs-used ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 14px;
+}
+ 
+.programs-used li img {
+    width: 64px;
+    height: auto;
+}
+ 
+ 
+/* CAROUSEL  */
+#Carousel-slider{
+    --card-width: 560px;
+    aspect-ratio: var(--ratio-carousel);
+    background: var(--bg-carousel) center / 100% 100% no-repeat, var(--paper);
+    image-rendering: pixelated;
+    padding: 0;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    border-left: 8px solid var(--ink);
+    border-right: 8px solid var(--ink);
+    border-bottom: 5px solid var(--ink);
+}
+
+.Carousel-slider {
+    position: relative;
+    align-self: center;
+    height: 520px;
+    overflow: hidden;
+    overflow-x: clip;
+    overflow-y: visible;
+    transform: translateY(-35px);
+    animation: swipeUpReveal 2s ease-out forwards;
+}
+
+@keyframes swipeUpReveal {
+    0% { clip-path: inset(100% 0 0 0); }
+    100% { clip-path: inset(0 0 0 0); }
+}
+
+ 
+.slider-item{
+/* --x is how far the item is translated horizontally */
+/* --s is the scale of the item (1 = full size, 0.8 = 80% size) */
+    --x: 0px;
+    --s: 1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--card-width);
+    display: block;                         /* the image already has its own border + title bar */
+    color: var(--ink);
+    text-decoration: none;
+    image-rendering: auto;
+    animation: none;                        /* the global * animation would make the cards jump on load */
+    transform: translate(-50%, -50%) translateX(var(--x)) scale(var(--s));
+    transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+
+ 
+/* Fallback if carousel.js has not loaded: show the first three cards fanned out.
+   :not([data-pos]) means these rules stop applying as soon as the script has run. */
+.slider-item:not([data-pos]):nth-child(1) { --x: 0px;    --s: 1;    z-index: 5; }
+.slider-item:not([data-pos]):nth-child(2) { --x: 356px;  --s: 0.84; z-index: 4; }
+.slider-item:not([data-pos]):nth-child(3) { --x: 610px;  --s: 0.78; z-index: 3; }
+.slider-item:not([data-pos]):nth-child(n+4) { opacity: 0; pointer-events: none; }
+ 
+/* Position of each card relative to the centre one: 0 = centre, -1 = left neighbour, 1 = right neighbour ... */
+.slider-item[data-pos="0"]  { --x: 0px;    --s: 1;    z-index: 5; }
+.slider-item[data-pos="-1"] { --x: -356px; --s: 0.84; z-index: 4; }
+.slider-item[data-pos="1"]  { --x: 356px;  --s: 0.84; z-index: 4; }
+.slider-item[data-pos="-2"] { --x: -610px; --s: 0.78; z-index: 3; }
+.slider-item[data-pos="2"]  { --x: 610px;  --s: 0.78; z-index: 3; }
+.slider-item[data-pos="-3"] { --x: -640px; --s: 0.72; z-index: 2; opacity: 0; pointer-events: none; }
+.slider-item[data-pos="3"]  { --x: 640px;  --s: 0.72; z-index: 2; opacity: 0; pointer-events: none; }
+ 
+.slider-image {
+    display: block;
+    width: 100%;
+    height: auto;                           /* the card takes the image's own height */
+}
+ 
+/* Arrows + hearts row */
+.carousel-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 var(--gutter);
+    margin-bottom: 150px;
+    animation: swipeUpReveal 2s ease-out forwards;
+}
+
+@keyframes swipeUpReveal {
+    0% { clip-path: inset(100% 0 0 0); }
+    100% { clip-path: inset(0 0 0 0); }
+}
+ 
+.carousel-arrow {
+    width: 100px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+ 
+.carousel-arrow img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.2s ease;
+}
+ 
+.carousel-arrow:hover img { transform: scale(1.1); }
+ 
+.carousel-arrow:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 4px;
+}
+ 
+/* Pixel hearts (one per card, created by carousel.js) replace the slider dots */
+.carousel-hearts {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+ 
+.carousel-heart {
+    width: 40px;
+    height: 35px;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    background-color: #8a8a8a;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h2v1h-2zM4 0h2v1h-2zM0 1h7v2h-7zM1 3h5v1h-5zM2 4h3v1h-3zM3 5h1v1h-1z'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h2v1h-2zM4 0h2v1h-2zM0 1h7v2h-7zM1 3h5v1h-5zM2 4h3v1h-3zM3 5h1v1h-1z'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+ 
+.carousel-heart:hover,
+.carousel-heart:focus-visible { background-color: #444; transform: scale(1.15); outline: none; }
+ 
+.carousel-heart.is-active { background-color: var(--ink); }
+ 
+ 
+/* CONTACT  (cat artwork is in the background on the left, text on the right) */
+#contact {
+    aspect-ratio: var(--ratio-contact);
+    background: var(--bg-contact) center / 100% 100% no-repeat, var(--paper);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 48px var(--gutter) 48px 46%;
+    border: 5px solid var(--ink);
+}
+ 
+/* Anchor for the absolutely positioned image container below.
+   Without this, the container is placed relative to the whole page and jumps to the top. */
+#contact { 
+    position: relative; 
+    border-right:8px solid var(--ink);
+    border-left:8px solid var(--ink);
+}
+ 
+.contact-image-container {
+    position: absolute;
+    left: var(--gutter);
+    bottom: 0;
+    width: calc(46% - var(--gutter));
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;                 /* sits at the bottom of the section; use center to centre it */
+    justify-content: flex-start;
+}
+ 
+.contact-image-container img {
+    display: block;
+    max-width: 400px;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    object-position: left bottom;
+    padding-bottom: 100px;
+}
+
+
+#contact h2 { 
+    font-size: 65px;
+    text-align: left; 
+}
+ 
+#contact p {
+    margin: 8px 0 20px;
+    font-size: 20px;
+    text-align: left;
+}
+ 
+#contact ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 14px;
+    width: fit-content;
+    text-align: left;
+}
+ 
+#contact li { 
+    font-size: 20px; 
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.contact-icon{
+    flex: none;
+    width: 24px;
+    height:24px;
+    fill: var(--ink);
+    shape-rendering: crispEdges;
+}
+ 
+#contact a { text-decoration: none; font-weight: 500; }
+ 
+#contact a:hover,
+#contact a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+ 
+/* FOOTER */
+footer {
+    width: 100%;
+    min-height: 140px;
+    padding: 32px var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #989999;
+    color: #fff;
+    text-align: center;
+    border: 5px solid var(--ink);
+}
+ 
+footer p {
+    margin: 0;
+    font-size: 18px;
+}

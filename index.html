@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="CSS/portfolio_home.css">
+        <script src="JS/portfolio_home.js" defer></script>
+        <script src="JS/project.js" defer></script>
+        <script src="JS/carousel.js" defer></script>
+        <link rel="icon" type="image/x-icon" href="IMAGES/FAVICON.ico">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Pixelify+Sans:wght@500;600&display=swap" rel="stylesheet">
+        <title>My Portfolio</title>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="#about">About Me</a></li>
+                    <div class="dropdown">
+                        <li><a href="#projects">Projects</a></li>
+                        <div class="dropdown-content">
+                            <a href="HTML/illustration.html" class="transition-link">Illustration</a>
+                            <a href="HTML/branding.html" class="transition-link">Branding</a>
+                            <a href="HTML/photography.html" class="transition-link">Photography</a>
+                            <a href="HTML/animation-motion-graphics.html" class="transition-link">Animation & Motion Graphics</a>
+                            <a href="HTML/web-design.html" class="transition-link">Web Design</a>
+                            <a href="HTML/typography.html" class="transition-link">Typography</a>
+                            <a href="HTML/product-concept.html" class="transition-link">Product Concept</a>
+                            <a href="HTML/packaging.html" class="transition-link">Packaging</a>
+                            <a href="HTML/prints.html" class="transition-link">Prints</a>
+                        </div>
+                    </div>
+                </ul>
+            </nav>
+            <div class="profile-image-container">
+                <img src="IMAGES/HOME/PROFILE.png" alt="Profile Picture" class="profile-image">
+            </div>
+            <h1 class="typewriter">Welcome to My Portfolio</h1>
+            <h2 class="typewriter">Karina Angelia Laksana</h2>
+            <div class="pop-up-cat">
+                <img src="IMAGES/HOME/POPUP.png" alt="Pop-up Cat" class="pop-up-cat-image">
+            </div>
+        </header>
+        <main>
+
+            <div id="gif-transition">
+                <img id="transition-img" src="IMAGES/HOME/LOADING.gif" alt="Transition"/>
+            </div>
+
+            <section id="about">
+                <h2 class="typewriter">ABOUT ME</h2>
+                <img src="IMAGES/HOME/ABOUTME.png" alt="About Me" class="about-me-image">
+                <p class="reveal" id="paragraph1">
+                    Hello! My name is Karina, a design communication student with an interest in visual storytelling 
+                    and exploring and expressing ideas through different creative mediums. From branding and illustration 
+                    to photography and motion graphics, I enjoy experimenting with how visuals can communicate ideas, evoke emotions, 
+                    and shape experiences and thoughts.</p>
+                <p class="reveal" id="paragraph2">
+                    This portfolio brings together my university and personal projects, personal explorations, and ongoing journey as a designer.
+                </p>
+            </section>
+            <section id="projects">
+                <h2 class="typewriter">WORKS & PROJECTS</h2>
+                <div class="reveal">
+                    <img src="IMAGES/HOME/PROJECTS.png" alt="Projects" class="projects-image">
+                </div>
+
+                <div class="programs-used reveal">
+                    <p>Programs used and learned:</p>
+                    <ul>
+                        <li><img src="IMAGES/HOME/LOGOS/PHOTOSHOP.png" alt="Adobe Photoshop"></li>
+                        <li><img src="IMAGES/HOME/LOGOS/ILLUSTRATOR.png" alt="Adobe Illustrator"></li>
+                        <li><img src="IMAGES/HOME/LOGOS/AFTEREFFECTS.png" alt="Adobe After Effects"></li>
+                        <li><img src="IMAGES/HOME/LOGOS/INDESIGN.png" alt="Adobe InDesign"></li>
+                        <li><img src="IMAGES/HOME/LOGOS/ANIMATE.png" alt="Adobe Animate"></li>
+                        <li><img src="IMAGES/HOME/LOGOS/LIGHTROOM.png" alt="Adobe Lightroom"></li>
+                        <li><img src="IMAGES/HOME/LOGOS/IBIS PAINT.png" alt="Ibis Paint"></li>
+                        <li><img src="IMAGES/HOME/LOGOS/CANVA.png" alt="Canva"></li>
+                        <li><img src="IMAGES/HOME/LOGOS/FIGMA.png" alt="Figma"></li>
+                        <li><img src="IMAGES/HOME/LOGOS/VSCODE.png" alt="Visual Studio Code"></li>
+                    </ul>
+                </div>
+                <div class="slide-info">
+                    <p class="slide-caption" aria-live="polite"></p>
+                    <span class="slide-counter"></span>
+                </div>
+            </section>
+            <section id="Carousel-slider">
+                <div class="Carousel-slider">
+                    <!-- CAROUSEL CONTENT-->
+                    <a class="slider-item illustration reveal transition-link" href="HTML/illustration.html">
+                        <img class="slider-image" src="IMAGES/HOME/CAROUSEL/ILLUSTRATION.png" alt="Illustration">
+                    </a>
+                    <a class="slider-item branding reveal transition-link" href="HTML/branding.html">
+                        <img class="slider-image" src="IMAGES/HOME/CAROUSEL/BRANDING.png" alt="Branding">
+                    </a>
+                    <a class="slider-item photography reveal transition-link" href="HTML/photography.html">
+                        <img class="slider-image" src="IMAGES/HOME/CAROUSEL/PHOTOGRAPHY.png" alt="Photography">
+                    </a>
+                    <a class="slider-item animation reveal transition-link" href="HTML/animation-motion-graphics.html">
+                        <img class="slider-image" src="IMAGES/HOME/CAROUSEL/ANIMATION.png" alt="Animation & Motion Graphics">
+                    </a>
+                    <a class="slider-item web-design reveal transition-link" href="HTML/web-design.html">
+                        <img class="slider-image" src="IMAGES/HOME/CAROUSEL/WEB DESIGN.png" alt="Web Design">
+                    </a>
+                    <a class="slider-item typography reveal transition-link" href="HTML/typography.html">
+                        <img class="slider-image" src="IMAGES/HOME/CAROUSEL/TYPOGRAPHY.png" alt="Typography">
+                    </a>
+                    <a class="slider-item product-concept reveal transition-link" href="HTML/product-concept.html">
+                        <img class="slider-image" src="IMAGES/HOME/CAROUSEL/PRODUCT CONCEPTS.png" alt="Product Concept">
+                    </a>
+                    <a class="slider-item packaging reveal transition-link" href="HTML/packaging.html">
+                        <img class="slider-image" src="IMAGES/HOME/CAROUSEL/PACKAGING.png" alt="Packaging">
+                    </a>
+                    <a class="slider-item prints reveal transition-link" href="HTML/prints.html">
+                        <img class="slider-image" src="IMAGES/HOME/CAROUSEL/PRINTS.png" alt="Prints">
+                    </a>
+                </div>
+    
+                <!-- CAROUSEL CONTROLS -->
+                <div class="carousel-controls reveal">
+                    <button class="carousel-arrow carousel-arrow-left" type="button" aria-label="Previous project">
+                        <img src="IMAGES/HOME/CAROUSEL/ARROW LEFT.png" alt="">
+                    </button>
+                    <!-- carousel.js adds one pixel heart per card in here -->
+                    <div class="carousel-hearts"></div>
+                    <button class="carousel-arrow carousel-arrow-right" type="button" aria-label="Next project">
+                        <img src="IMAGES/HOME/CAROUSEL/ARROW RIGHT.png" alt="">
+                    </button>
+                </div>
+            </section>
+            <section id="contact">
+                <div class="contact-image-container reveal">
+                    <img src="IMAGES/HOME/CONTACT.png" alt="Contact" class="contact-image">      
+                </div>
+                <h2 class="typewriter">CONTACTS</h2>
+                <p class="reveal">Feel free to reach out to me!</p>
+                <ul class="reveal">
+                    <li>
+                        <svg class="contact-icon" viewBox="0 -1 12 12" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M0 0h12v10h-12zM1 1h10v8h-10zM1 1h1v1h-1zM2 2h1v1h-1zM3 3h1v1h-1zM4 4h1v1h-1zM5 5h2v1h-2zM10 1h1v1h-1zM9 2h1v1h-1zM8 3h1v1h-1zM7 4h1v1h-1z"/>
+                        </svg>
+                        Email: <a href="mailto:karina.4ngelia05@gmail.com">karina.4ngelia05@gmail.com</a>
+                    </li>
+                    <li>
+                        <svg class="contact-icon" viewBox="0 0 12 12" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M1 0h10v1h1v10h-1v1h-10v-1h-1v-10h1zM2 2h2v2h-2zM2 5h2v5h-2zM5 5h2v5h-2zM7 5h3v2h-3zM8 7h2v3h-2z"/>
+                        </svg>
+                        LinkedIn: <a href="https://www.linkedin.com/in/karina-angelia-laksana-595826447/" target="_blank">Karina Angelia Laksana</a>
+                    </li>
+                    <li>
+                        <svg class="contact-icon" viewBox="0 0 12 12" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M1 0h10v1h1v10h-1v1h-10v-1h-1v-10h1zM1 1h10v10h-10zM4 3h4v1h1v4h-1v1h-4v-1h-1v-4h1zM5 5h2v2h-2zM8 2h1v1h-1z"/>
+                        </svg>
+                        Instagram: <a href="https://www.instagram.com/karina.laksana/" target="_blank">@karina.laksana</a>
+                    </li>
+                </ul>
+            </section>
+        </main>
+            <footer>
+                <p> ｡･:*:･ﾟ’★,｡･:*:･ﾟ’☆ &copy;2026 Karina Angelia Laksana. All rights reserved. ｡･:*:･ﾟ’★,｡･:*:･ﾟ’☆</p>
+            </footer>
+    </body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../CSS/packaging.css">
+        <script src='../JS/project.js' defer></script>
+        <script src='../JS/packaging.js' defer></script>
+        <link rel="icon" type="image/x-icon" href="../IMAGES/FAVICON.ico">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Pixelify+Sans:wght@500;600&display=swap" rel="stylesheet">
+        <title>My Portfolio - Packaging</title>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="../index.html" class="transition-link">About Me</a></li>
+                    <div class="dropdown">
+                        <li><a href="#projects">Projects</a></li>
+                            <div class="dropdown-content">
+                                <a href="../HTML/illustration.html" class="transition-link">Illustration</a>
+                                <a href="../HTML/branding.html" class="transition-link">Branding</a>
+                                <a href="../HTML/photography.html" class="transition-link">Photography</a>
+                                <a href="../HTML/animation-motion-graphics.html" class="transition-link">Animation & Motion Graphics</a>
+                                <a href="../HTML/web-design.html" class="transition-link">Web Design</a>
+                                <a href="../HTML/typography.html" class="transition-link">Typography</a>
+                                <a href="../HTML/product-concept.html" class="transition-link">Product Concept</a>
+                                <a href="../HTML/packaging.html" class="transition-link">Packaging</a>
+                                <a href="../HTML/prints.html" class="transition-link">Prints</a>
+                            </div>
+                    </div>
+                </ul>
+            </nav>
+            <h1 class="typewriter">Packaging</h1>
+        </header>
+        <main>
+            <section class="project-title">
+                <h2 class="typewriter"> Packaging Projects </h2>
+                <p class="reveal">The following works were part of a packaging course at the beginning of my second year. 
+                    This subject allows me to explore effective, yet innovative packaging designs as well as implementing
+                    sustainability. Furthermore, as the assignments focuses on redesigning packagings for certain
+                     brands, it allows me to analyse the elements and aspects that the existing packaging are lacking on as well as 
+                     what could be done to reflect the brand's identity more effectively.</p>
+            </section>
+            <section id="projects">
+                <figure class="win" style="--x:0%; --y:2%; --w:100%; --z:1;">
+                    <button class="win-open" type="button"
+                        data-title="Temptations x Pusheen"
+                            data-desc="A sustainable packaging design for Temptations. The redesign revolves around a concept of a 
+                            collaboration with Pusheen the Cat. In this project, I focused on creating an eco-friendly solution that 
+                            aligns with the brand's values and enhances the product's appeal. Furthermore, I also took the 
+                            opportunity to experiment with creating packaging templates as well as a P.O.P. display that correlates 
+                            with the overall brand identity."
+                            data-full="../IMAGES/PROJECTS/PACKAGING/PACKAGING-1-1.jpg,
+                                ../IMAGES/PROJECTS/PACKAGING/PACKAGING-1-2.jpg,
+                                ../IMAGES/PROJECTS/PACKAGING/PACKAGING-1-3.png,
+                                ../IMAGES/PROJECTS/PACKAGING/PACKAGING-1-4.png,
+                                ../IMAGES/PROJECTS/PACKAGING/PACKAGING-1-5.png,
+                                ../IMAGES/PROJECTS/PACKAGING/PACKAGING-1-6.jpg,
+                                ../IMAGES/PROJECTS/PACKAGING/PACKAGING-1-7.jpeg,
+                                ../IMAGES/PROJECTS/PACKAGING/PACKAGING-1-8.jpg">
+                        <img src="../IMAGES/PROJECTS/PACKAGING/PACKAGING-1.png" alt="Temptations x Pusheen packaging project" loading="lazy">
+                    </button>
+                    <button class="win-open" type="button"
+                        data-title="Luxury Packaging"
+                        data-desc="Redesigning the packaging design for Hwa Tai. The project focuses 
+                        on redesigning the packaging with different themes and aesthetics while also focus on practicing and 
+                        applying different elements and principles of design."
+                        data-full="../IMAGES/PROJECTS/PACKAGING/PACKAGING-2-1.jpg, ../IMAGES/PROJECTS/PACKAGING/PACKAGING-2-2.jpg">
+                        <img src="../IMAGES/PROJECTS/PACKAGING/PACKAGING-2.png" alt="Hwa Tai packaging redesign project" loading="lazy">
+                    </button>
+                </figure>
+            </section>
+        </main>
+            <dialog id="lightbox" aria-labelledby="lb-title">
+                <div class="lb-window">
+                    <div class="lb-bar">
+                        <span id="lb-title" class="lb-title"></span>
+                        <span class="lb-count"></span>
+                        <button type="button" class="lb-close" aria-label="Close">&times;</button>
+                    </div>
+                    <div class="lb-stage">
+                        <button type="button" class="lb-nav lb-prev" aria-label="Previous page">&#9664;</button>
+                        <img class="lb-img" src="" alt="">
+                        <button type="button" class="lb-nav lb-next" aria-label="Next page">&#9654;</button>
+                    </div>
+                    <p class="lb-desc"></p>
+                </div>
+            </dialog>
+        <footer>
+            <p> ｡･:*:･ﾟ’★,｡･:*:･ﾟ’☆ &copy;2026 Karina Angelia Laksana. All rights reserved. ｡･:*:･ﾟ’★,｡･:*:･ﾟ’☆</p>
+        </footer>
+    </body>
+</html>

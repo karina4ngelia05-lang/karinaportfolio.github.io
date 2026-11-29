@@ -1,0 +1,360 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Pixelify+Sans:wght@500;600&display=swap");
+ 
+:root {
+    --font-heading: "Pixelify Sans", "Courier New", monospace;
+    --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+ 
+    --ink: #111;
+    --paper: #e4e4e4;
+    --paper-dark: #c9c9c9;
+ 
+    --nav-h: 56px;
+    --gutter: max(24px, calc((100% - 1100px) / 2));
+
+    --bg-header: url("../IMAGES/BACKGROUNDS/HEADER-PHOTOGRAPHY.png");
+    --bg-project-title: url("../IMAGES/BACKGROUNDS/PROJECT-INFO.png");
+    --bg-Instagram-feed-widget: url("../IMAGES/BACKGROUNDS/INSTAGRAM.png"); 
+ 
+    /* Each section is as wide as the page and as tall as its background image,
+       so the image is never cropped. Set each value to  image width / image height
+       (e.g. a 1440 x 742 image = 1.94). The numbers below come from your reference. */
+    --ratio-header:   1.85;
+    --ratio-about:    1.58;
+    --ratio-projects: 1.78;
+    --ratio-carousel: 1.78;                 /* width / height of CAROUSEL.png */
+    --ratio-contact:  2.09;
+    --ratio-footer:   1.53;
+}
+ 
+/* ---------- Reset / base ---------- */
+*, *::before, *::after { 
+    box-sizing: border-box; 
+    cursor: url("../IMAGES/CURSOR.png"), auto;
+}
+
+ 
+html { scroll-behavior: smooth; }
+
+/* reveal on scroll */
+.reveal {
+    opacity: 0;
+    translate: 0 30px;
+    transition: opacity 0.6s ease, translate 0.6s ease;
+    animation: none !important;                        /* the global * animation would make the cards jump on load */
+}
+
+.reveal.is-visible { opacity: 1; translate: 0 0; }
+
+.slider-item[data-pos="3"],
+.slider-item[data-pos="-3"],
+.slider-item[data-pos="3"].reveal.is-visible,
+.slider-item[data-pos="-3"].reveal.is-visible {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* TYPEWRITER */
+.tw-word {
+    display:inline-block
+}
+
+.tw-char {
+    position: relative; visibility: hidden; 
+}
+
+.tw-char.is-typed {
+    visibility: visible;
+}
+
+/* blinking cursor*/
+.tw-char.is-current::after{
+    content: "";
+    position: absolute;
+    right: -0.1em;
+    top:0.1em; 
+    height: 0.85em;
+    border-right: 0.08em solid currentColor;
+    animation: blinkCursor 0.6s steps(1) infinite;
+}
+
+@keyframes blinkCursor {50% {opacity:0;}}
+
+.hero-bg{
+    position: absolute;
+    inset: -35% 0 0 0; 
+    background: radial-gradient(var(--hero-dot) 1px, transparent 1px) 0 0 / 20px 20px, var(--hero-bg);
+    translate: 0 calc(var(--scroll, 0) * 0.35px);
+    pointer-events: none;
+    z-index: 0;
+}
+/* the cat: font-size is the only scale knob, everything inside is in em */
+
+
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+}
+
+img { 
+    display: block; 
+    max-width: 100%; 
+    height: auto; 
+}
+ 
+ 
+h1{
+    font-family: var(--font-heading);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.05;
+    margin: 0;
+    align-self: center;
+    justify-self: center;
+    display: flex;
+    text-align: center;
+    font-size: 75px;
+    color: var(--paper);
+}
+ 
+a { color: inherit; }
+ 
+main > section {
+    scroll-margin-top: var(--nav-h);
+    padding: 48px var(--gutter);
+}
+ 
+/* HEADER AND NAV*/
+header {
+    position: relative;
+    aspect-ratio: var(--ratio-header);
+    padding: var(--nav-h) var(--gutter) 80px;
+    background: var(--bg-header) center / cover no-repeat;
+    overflow: hidden;                    
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 1fr 1fr;
+    column-gap: 40px;
+    align-items: center;
+    border-left: 8px solid var(--ink);
+    border-right: 8px solid var(--ink);
+    border-bottom:  8px solid var(--ink);
+}
+
+header h1 {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--title-top, 80%);   /* raise/lower this until it sits under the eyes */
+    margin: 0;
+    padding: 0 var(--gutter);
+    z-index: 5;
+
+    display: block;              
+    text-align: center;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 72px;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--paper);
+}
+ 
+/*  Nav bar  */
+nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-h);
+    z-index: 20;
+    background: var(--paper-dark);
+    border-top: 5px solid var(--ink);
+    border-bottom: 5px solid var(--ink);
+}
+
+nav::before {
+    content: "｡･:*:･ﾟ☆ Karina's Portfolio ☆ﾟ･:*:･｡";
+    position: absolute;
+    left: var(--gutter);
+    top: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+ 
+nav ul {
+    height: 100%;
+    margin: 0;
+    padding: 0 var(--gutter);
+    list-style: none;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 40px;
+}
+ 
+nav li { list-style: none; }
+ 
+nav a {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+}
+ 
+nav a:hover,
+nav a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+
+/* CAT PUPILS */
+.cat-eyes {
+    position: absolute;
+    inset: 0;                      /* same box as the background image */
+    container-type: inline-size;   /* lets us size the pupils with cqw */
+    pointer-events: none;
+    z-index: 1;                    /* above the background, below the h1 (5) and nav (20) */
+}
+
+.pupil {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 7cqw;                   /* your size */
+    aspect-ratio: 1;
+    translate: calc(-50% + var(--dx, 0)) calc(-50% + var(--dy, 0));
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges' fill='%23111'%3E%3Crect x='4' y='0' width='4' height='1'/%3E%3Crect x='2' y='1' width='8' height='1'/%3E%3Crect x='1' y='2' width='10' height='2'/%3E%3Crect x='0' y='4' width='12' height='4'/%3E%3Crect x='1' y='8' width='10' height='2'/%3E%3Crect x='2' y='10' width='8' height='1'/%3E%3Crect x='4' y='11' width='4' height='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* eye centers, measured from the 1366x768 image */
+.pupil-left  { --x: 29.3%; --y: 56.4%; }
+.pupil-right { --x: 70.4%; --y: 55.3%; }
+ 
+/*  Dropdown */
+.dropdown {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+ 
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 300px;
+    flex-direction: column;
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+ 
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content { display: flex;}
+ 
+.dropdown-content a {
+    padding: 12px 18px;
+    font-size: 18px;
+    border-bottom: 1px solid var(--paper-dark);
+    white-space: nowrap;
+}
+ 
+.dropdown-content a:last-child { border-bottom: 0; }
+.dropdown-content a:hover { background: var(--ink); color: #fff; text-decoration: none; cursor: pointer;}
+
+main{
+    background: #2b2b2b;
+}
+
+.project-title {
+    background: var(--bg-project-title);
+    color: var(--paper);
+    font-family: var(--font-heading);
+    padding-top: 140px;      /* more space above: increase */
+    padding-bottom: 16px;    /* less space below: decrease */
+    aspect-ratio: var(--ratio-projects);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    padding: 140px var(--gutter) 16px;
+    align-items: start;
+    border-left: 8px solid var(--ink);
+    border-right: 8px solid var(--ink);
+}
+
+.project-title h2 {
+    margin: 0;
+    max-width: 1000px;
+    text-transform: uppercase;
+    font-size: clamp(28px, 4vw, 52px);
+    line-height: 1.1;
+    text-align: left;
+    padding-bottom: 16px;
+    padding-top: 50px;
+}
+
+.project-title p {
+    margin: 0;
+    max-width: 1600px;
+    font-size: 20px;
+    line-height: 1.4;
+    font-family: var(--font-body);
+    text-align: left;
+    padding-bottom: 250px;
+}
+
+.instagram{
+    background: var(--bg-Instagram-feed-widget);
+    border: 8px solid var(--ink);
+    border-bottom: none;
+}
+
+.Instagram-feed-widget {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.Instagram-feed-widget iframe {
+    display: block;
+    width: 100%;
+    height: 600px;
+    border: 5px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);   /* matches your dropdown style */
+    background: #fff;
+}
+
+/* FOOTER */
+footer {
+    width: 100%;
+    min-height: 140px;
+    padding: 32px var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #989999;
+    color: #fff;
+    text-align: center;
+    border: 8px solid var(--ink);
+}
+ 
+footer p {
+    margin: 0;
+    font-size: 18px;
+}

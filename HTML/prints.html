@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../CSS/prints.css">
+    <script src="../JS/prints.js" defer></script>
+    <script src="../JS/project.js" defer></script>
+    <link rel="icon" type="image/x-icon" href="../IMAGES/FAVICON.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Pixelify+Sans:wght@500;600&display=swap" rel="stylesheet">
+    <title>My Portfolio - Prints</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="../index.html" class="transition-link">About Me</a></li>
+                <div class="dropdown">
+                    <li><a href="#projects">Projects</a></li>
+                        <div class="dropdown-content">
+                            <a href="../HTML/illustration.html" class="transition-link">Illustration</a>
+                            <a href="../HTML/branding.html" class="transition-link">Branding</a>
+                            <a href="../HTML/photography.html" class="transition-link">Photography</a>
+                            <a href="../HTML/animation-motion-graphics.html" class="transition-link">Animation & Motion Graphics</a>
+                            <a href="../HTML/web-design.html" class="transition-link">Web Design</a>
+                            <a href="../HTML/typography.html" class="transition-link">Typography</a>
+                            <a href="../HTML/product-concept.html" class="transition-link">Product Concept</a>
+                            <a href="../HTML/packaging.html" class="transition-link">Packaging</a>
+                            <a href="../HTML/prints.html" class="transition-link">Prints</a>
+                        </div>
+                </div>
+            </ul>
+        </nav>
+        <h1 class="typewriter">Prints</h1>
+    </header>
+    <main>
+        <section class="project-title">
+            <h2 class="typewriter">PRINT PROJECTS</h2>
+            <p class="reveal">
+                This page features collection of print-related project for university assignments including posters 
+                and magazine designs. These projects feature my skills on using different programs including Adobe Photoshop, 
+                Illustrator, and InDesign.
+            </p>
+        </section>
+
+        <section class="prints-stage">
+            <!-- POSTERS -->
+            <div class="lane lane-posters">
+                <button class="print-item poster" type="button" style="--tilt:2.5deg"
+                    data-title="The Sky's the Limit"
+                    data-desc="A poster made with Photoshop that highlights the issue of overconsumerism, specifically 
+                    in the fashion industry with the rise of fast fashion. The poster showcases the issue through sarcasm by 
+                    including elements such as piles of clothing with human hands poking out to symbolize its harmful effects of societal pressure along 
+                    with a reflection of people with signs that says 'BUY MORE STUFF', depicting how buying more items is often 
+                    celebrated by society as new trends keep emerging. The issue being overlooked or even ignored due to 
+                    individual's need to always follow trends is further emphasized by applying a design style inspired by 
+                    propaganda poster, which is juxtaposed with the text 'The Sky's the Limit' to express how this issue occurs due to 
+                    societal pressure."
+                    data-full="../IMAGES/PROJECTS/PRINTS/poster-1.jpg">
+                    <img src="../IMAGES/PROJECTS/PRINTS/poster-1.jpg" width="1000" height="1500"
+                         alt="The Sky's the Limit poster" loading="lazy">
+                </button>
+            </div>
+
+            <!-- MAGAZINES -->
+            <div class="lane lane-mags">
+                <button class="print-item mag" type="button"
+                    data-title="Game Therapy"
+                    data-desc="A magazine design for a group project that discusses the theme of using games to treat patients 
+                    with mental health issues. The design incorporates different references of games such as retro arcade games, 
+                    table top games, and role-playing video games to create a fun, playful atmosphere, where the different genres 
+                    expresses how different individuals could find this method useful for various mental health issues."
+                    data-folder="../IMAGES/PROJECTS/PRINTS/mag-1" data-count="32" data-ext="jpg">
+                    <img src="../IMAGES/PROJECTS/PRINTS/mag-1/cover.jpg" width="400" height="400"
+                         alt="Game Therapy magazine cover">
+                </button>
+
+                <button class="print-item mag" type="button"
+                    data-title="Malacca: Heritage by the River"
+                    data-desc="A tourism magazine design for an assignment for Malacca, showcasing and discussing the different 
+                    places and attractions to visit. This assignments gives me the opportunity to get used to using Adobe InDesign, 
+                    exposing me to page functions, shapes, grids, and creating interactive functions and animations."
+                    data-folder="../IMAGES/PROJECTS/PRINTS/mag-2" data-count="16" data-ext="jpg">
+                    <img src="../IMAGES/PROJECTS/PRINTS/mag-2/cover.jpg" width="400" height="566"
+                         alt="Malacca magazine cover">
+                </button>
+            </div>
+        </section>
+    </main>
+        <dialog id="lightbox" aria-labelledby="lb-title">
+            <div class="lb-window">
+                <div class="lb-bar">
+                    <span id="lb-title" class="lb-title"></span>
+                    <span class="lb-count"></span>
+                    <button type="button" class="lb-close" aria-label="Close">&times;</button>
+                </div>
+                <div class="lb-stage">
+                    <button type="button" class="lb-nav lb-prev" aria-label="Previous page">&#9664;</button>
+                    <img class="lb-img" src="" alt="">
+                    <button type="button" class="lb-nav lb-next" aria-label="Next page">&#9654;</button>
+                </div>
+                <p class="lb-desc"></p>
+            </div>
+        </dialog>
+    <footer>
+        <p> ｡･:*:･ﾟ’★,｡･:*:･ﾟ’☆ &copy;2026 Karina Angelia Laksana. All rights reserved. ｡･:*:･ﾟ’★,｡･:*:･ﾟ’☆</p>
+    </footer>
+</body>
+</html>
