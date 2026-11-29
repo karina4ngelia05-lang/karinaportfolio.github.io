@@ -181,7 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const gifImg = document.getElementById("transition-img"); 
     if (!overlay || !gifImg) return; 
 
-    const gifSrc = gifImg.getAttribute("src")
+    const gifSrc = gifImg.getAttribute("src");
     const gifDuration = 4000; 
     let navTimer = null;
     
@@ -189,7 +189,7 @@ document.addEventListener("DOMContentLoaded", () => {
         clearTimeout(navTimer);
         navTimer = null;
         overlay.classList.remove("active");
-        gifImg.src = "";            // stop the gif from looping 
+        gifImg.removeAttribute("src");   // stop the gif from looping
     }
 
     document.querySelectorAll(".transition-link").forEach(link => {
@@ -210,12 +210,15 @@ document.addEventListener("DOMContentLoaded", () => {
             }, gifDuration); 
         });
     });
+
+    // HIDE LOADING GIF
+    window.addEventListener("pageshow", (e) => {
+        if (e.persisted || overlay.classList.contains("active")) hideOverlay();
+    });
 });
 
-window.addEventListener("pageshow", (e) => {
-    if (e.persisted || overlay.classList.contains("active")) hideOverlay();
-});
 
+// ALWAYS START AT THE TOP
 if ("scrollRestoration" in history) {
     history.scrollRestoration = "manual"; // gets rid of last position the users were in
 }
@@ -223,7 +226,8 @@ if ("scrollRestoration" in history) {
 function scrollToTop() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 }
-scrollToTop();   
+scrollToTop();
+window.addEventListener("pageshow", scrollToTop);
 
 if (location.hash) {
     history.replaceState(null, "", location.pathname + location.search);
