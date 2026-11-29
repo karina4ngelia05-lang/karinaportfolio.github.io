@@ -4,7 +4,7 @@
             title: '"Morning Routine" Rotoscope',
             desc: 'A rotoscoping project of me waking up, checking my phone, and going back to sleep. Throughout the animation, my form shifts into different beings inspired by characters from the game "Yume Nikki".',
             thumb: '../IMAGES/PROJECTS/ANIMATION/VIDEO PLAYER - 1.png', 
-            video: 'https://youtube.com/shorts/-zARDVi1hmk?feature=share'
+            video: 'https://youtube.com/shorts/f-swf4cuVWs?feature=share'
         },
         {
             title: '"House" Animation Teaser',
