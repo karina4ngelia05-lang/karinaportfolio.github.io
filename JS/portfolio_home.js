@@ -1,3 +1,80 @@
+// VIEWPORT ERROR
+function showBlueScreen(){
+    const MAX_WIDTH = 900;
+
+// BLUE SCREEN OF DEATH STYLING WITH CSS
+    const style = document.createElement('style');
+    style.textContent = `
+        .bsod { display: none; }
+
+        @media (max-width: ${MAX_WIDTH}px) {
+            body > :not(.bsod) { display: none !important; }
+
+            .bsod {
+                display: flex;
+                position: fixed;
+                inset: 0;
+                z-index: 99999;
+                overflow: auto;
+                background: #0078d7;
+                color: #fff;
+                font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            }
+            .bsod-inner { margin: auto; width: min(100%, 640px); padding: 8vw 7vw; }
+            .bsod-face  { font-size: clamp(72px, 24vw, 150px); line-height: 1; margin: 0 0 4vw; }
+            .bsod p     { margin: 0 0 1.2em; font-size: clamp(16px, 4.6vw, 26px); line-height: 1.35; }
+            .bsod .bsod-small { font-size: clamp(12px, 3.2vw, 16px); line-height: 1.5; margin-bottom: 0.4em; }
+            .bsod-skip {
+                margin-top: 1.4em; padding: 8px 14px;
+                border: 2px solid #fff; background: transparent; color: #fff;
+                font: inherit; font-size: clamp(13px, 3.4vw, 16px);
+            }
+            .bsod-skip:active { background: #fff; color: #0078d7; }
+        }
+    `;
+    document.head.appendChild(style);
+
+    // BLUE SCREEN 
+    const el = document.createElement('div'); 
+    el.className = 'bsod';
+    el.innerHTML = `
+        <div class="bsod-inner">
+            <div class="bsod-face">:(</div>
+            <p>The portfolio ran into a problem. This portfolio was designed for laptops and
+               desktops, so it needs to restart on a bigger device. :)</p>
+            <p><span class="bsod-num">0</span>% complete</p>
+            <p class="bsod-small">For the full experience, visit this portfolio on a computer or desktop.</p>
+            <p class="bsod-small">Stop code: SCREEN_TOO_SMALL<br></p>
+        </div>`;
+    document.body.prepend(el); 
+
+    const mq = window.matchMedia(`(max-width: ${MAX_WIDTH}px)`);
+    const num = el.querySelector('.bsod-num');
+
+    // PERCENTAGE COUNT
+    let n = 0; 
+    setInterval(function () {
+        if (!mq.matches) return; 
+
+        const step = Math.ceil(Math.random() * 6);
+
+        if (n >= 100) {
+            n = 0;
+        }else{
+            n = n + step; 
+            if (n > 100) {
+                n = 100;
+            }
+        }
+
+        num.textContent = n;
+    }, 600); 
+}
+
+showBlueScreen(); 
+
+
+
 // CAROUSEL
 (function () {
     var section = document.getElementById("Carousel-slider");
