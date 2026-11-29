@@ -194,7 +194,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.querySelectorAll(".transition-link").forEach(link => {
         link.addEventListener("click", (e) => {
-
             if (link.classList.contains("slider-item") && !link.classList.contains("is-active")) return;
             if (e.defaultPrevented) return;
 
@@ -213,6 +212,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
+window.addEventListener("pageshow", (e) => {
+    if (e.persisted || overlay.classList.contains("active")) hideOverlay();
+});
 
 if ("scrollRestoration" in history) {
     history.scrollRestoration = "manual"; // gets rid of last position the users were in
@@ -221,9 +223,7 @@ if ("scrollRestoration" in history) {
 function scrollToTop() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 }
-
-scrollToTop();                                  
-window.addEventListener("pageshow", scrollToTop);
+scrollToTop();   
 
 if (location.hash) {
     history.replaceState(null, "", location.pathname + location.search);
