@@ -18,6 +18,13 @@ function measureEyes() {
             y: box.top + window.scrollY + box.height / 2
         });
     })
+    let maxMove, pixelStep;
+
+    function measureEyes() {
+        maxMove = header.offsetWidth * 0.019;
+        pixelStep = pupils[0].offsetWidth / 12;
+        eyeCenters = [];
+}
 }
 
 measureEyes();

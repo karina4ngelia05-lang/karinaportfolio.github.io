@@ -28,6 +28,7 @@
     --ratio-carousel: 1.78;                 /* width / height of CAROUSEL.png */
     --ratio-contact:  2.09;
     --ratio-footer:   1.53;
+    --ratio-instagram: 1.78;                /* width / height of INSTAGRAM.png - set to your image's real ratio */
 }
  
 /* ---------- Reset / base ---------- */
@@ -324,15 +325,23 @@ main{
 }
 
 .instagram{
-    background: var(--bg-Instagram-feed-widget);
-    border: calc(8 * var(--u)) solid var(--ink);
-    border-bottom: none;
+    aspect-ratio: var(--ratio-instagram);
+    background: var(--bg-Instagram-feed-widget) center / 100% 100% no-repeat;
+    image-rendering: pixelated;
+    padding: 0;                            /* cancels the "main > section" padding so the image can fill the section */
+    display: flex;
+    align-items: center;                   /* centres the feed inside the background */
+    justify-content: center;
+    border-left: calc(8 * var(--u)) solid var(--ink);
+    border-right: calc(8 * var(--u)) solid var(--ink);
+    border-top: calc(8 * var(--u)) solid var(--ink);
 }
 
 .Instagram-feed-widget {
+    width: 100%;
     max-width: calc(540 * var(--u));
     margin: 0 auto;
-    padding: calc(40 * var(--u)) calc(20 * var(--u));
+    padding: 0 calc(20 * var(--u));
 }
 
 .Instagram-feed-widget iframe {
