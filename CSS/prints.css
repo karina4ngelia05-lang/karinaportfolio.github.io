@@ -310,7 +310,7 @@ main{
     background: var(--bg-prints) center / 100% 100% no-repeat;
     border-left: calc(8 * var(--u)) solid var(--ink);
     border-right: calc(8 * var(--u)) solid var(--ink);
-    border-bottom: calc(5 * var(--u)) solid var(--ink);
+    border-bottom: calc(8 * var(--u)) solid var(--ink);
 }
 
 /* each window: works sit in a row and slide sideways inside it */
@@ -385,7 +385,8 @@ footer {
     background: #989999;
     color: #fff;
     text-align: center;
-    border: calc(5 * var(--u)) solid var(--ink);
+    border: calc(8 * var(--u)) solid var(--ink);
+    border-top: none;
 }
  
 footer p {

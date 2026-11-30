@@ -313,6 +313,7 @@ main{
     aspect-ratio: 1366 / 768;              /* exact ratio of the monitor image, so it's never cropped */
     padding: 0;                            /* cancels the "main > section" padding */
     background: var(--bg-project-works) center / 100% 100% no-repeat;
+    background-color: #92a4af;
     /* side borders drawn inside the box so they don't distort the aspect ratio */
     box-shadow: inset calc(8 * var(--u)) 0 0 var(--ink), inset calc(-8 * var(--u)) 0 0 var(--ink);
 }

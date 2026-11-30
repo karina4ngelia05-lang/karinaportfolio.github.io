@@ -310,7 +310,7 @@ main{
     padding: 0;
     border-left: calc(8 * var(--u)) solid var(--ink);
     border-right: calc(8 * var(--u)) solid var(--ink);
-    border-bottom: calc(5 * var(--u)) solid var(--ink);
+    border-bottom: calc(8* var(--u)) solid var(--ink);
 }
 
 .gallery-row {
@@ -458,7 +458,7 @@ footer {
     color: #fff;
     text-align: center;
     border: calc(8 * var(--u)) solid var(--ink);
-    border-top: calc(5 * var(--u)) solid var(--ink);
+    border-top: none;
 }
  
 footer p {
